@@ -57,6 +57,24 @@ const tattooImages = [
   }
 ]
 
+
+
+function loadImage(url) {
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.src = url;
+        
+        img.onload = () => resolve({ url, status: 'loaded' });
+        img.onerror = () => resolve({ url, status: 'failed' });
+    });
+}
+
+function preloadAllImages(imageArray) {
+    const promises = imageArray.map(url => loadImage(url));
+    return Promise.all(promises);
+}
+
+
 let LOADER_TIME = 0;
 const totalImages = tattooImages.length;
 
@@ -148,7 +166,7 @@ endClones.forEach(clone => floatWrapContainer.appendChild(clone));
 
 }
 
-initImageElements();
+
 
 
 // Trigger the animation
@@ -219,7 +237,26 @@ function animateInkTrail() {
 
 document.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => {
-    loader.classList.add("hide");
-    animateInkTrail();
+   preloadAllImages(tattooImages)
+        .then(() => {
+            if (loader) {
+                loader.classList.add('hide');
+            }
+            initWebsite();
+        })
+        .catch(() => {
+            // Fallback: Agar kisi image mein error ho tab bhi site open ho jaye
+            if (loader) {
+                loader.classList.add('hide');
+            }
+            initWebsite();
+        });
   }, LOADER_TIME + 500); // Wait for loading animation to finish
 });
+
+
+
+function initWebsite() {
+     initImageElements();
+     animateInkTrail();
+}

@@ -94,6 +94,14 @@ header {
     box-shadow: 0 6px 40px rgba(0, 0, 0, 0.15);
   }
 }
+
+.brand img{
+    border-radius: 50%;
+    width: 25px;
+    margin-top: 2.5px;
+}
+
+  
 .logo-dot {
   width: 20px;
   height: 20px;

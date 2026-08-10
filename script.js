@@ -233,30 +233,12 @@ function animateInkTrail() {
   requestAnimationFrame(animateInkTrail);
 }
 
-
+ initImageElements();
 
 document.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => {
-   preloadAllImages(tattooImages)
-        .then(() => {
-            if (loader) {
-                loader.classList.add('hide');
-            }
-            initWebsite();
-        })
-        .catch(() => {
-            // Fallback: Agar kisi image mein error ho tab bhi site open ho jaye
-            if (loader) {
-                loader.classList.add('hide');
-            }
-            initWebsite();
-        });
+    loader.classList.add("hide");
+    animateInkTrail();
   }, LOADER_TIME + 500); // Wait for loading animation to finish
 });
 
-
-
-function initWebsite() {
-     initImageElements();
-     animateInkTrail();
-}
